@@ -5,18 +5,6 @@
 </head>
 <body>
   <h1><%= title %></h1>
-  <ul>
-    <% if (locals.users) { %>
-      <% users.forEach(user => { %>
-        <li>
-        ID: <%= user.id %>, Name: <%= user.firstName %> <%= user.lastName %>
-        <a href="/<%= user.id %>/update">Update</a>
-        </li>
-      <% }); %>
-    <% } %>
-  </ul>
-  <!-- In views/index.ejs -->
-<ul>
   <% if (locals.users) { %>
     <% users.forEach(function(user) { %>
       <li>

@@ -3,6 +3,10 @@ const { body, validationResult, matchedData } = require("express-validator");
 
 const alphaErr = "must only contain letters.";
 const lengthErr = "must be between 1 and 10 characters.";
+const emailErr = "must be in a valid email format"
+const numErr = "must only be numerical characters"
+const ageErr = "must be in the range 18 - 120"
+const bioErr = "must be shorter than 200 characters"
 
 exports.usersListGet = (req, res) => {
   res.render("index", {
@@ -21,9 +25,20 @@ const validateUser = [
   body("firstName").trim()
     .isAlpha().withMessage(`First name ${alphaErr}`)
     .isLength({ min: 1, max: 10 }).withMessage(`First name ${lengthErr}`),
+
   body("lastName").trim()
     .isAlpha().withMessage(`Last name ${alphaErr}`)
     .isLength({ min: 1, max: 10 }).withMessage(`Last name ${lengthErr}`),
+
+  body("email").trim()
+    .isEmail().withMessage(`Email ${emailErr}`),
+
+  body("age").optional({checkFalsy: true}).trim()
+    .isNumeric().withMessage(`Age ${numErr}`)
+    .isInt({min: 18 , max: 120}).withMessage(`Age ${ageErr}`),
+
+  body("bio").optional({checkFalsy: true}).trim()
+    .isLength({max: 200}).withMessage(`Bio ${bioErr}`)
 ];
 
 // We can pass an entire array of middleware validations to our controller.
@@ -37,8 +52,8 @@ exports.usersCreatePost = [
         errors: errors.array(),
       });
     }
-    const { firstName, lastName } = matchedData(req);
-    usersStorage.addUser({ firstName, lastName });
+    const { firstName, lastName, email, age, bio } = matchedData(req);
+    usersStorage.addUser({ firstName, lastName, email, age, bio });
     res.redirect("/");
   }
 ];
@@ -77,3 +92,13 @@ exports.usersDeletePost = (req, res) => {
   usersStorage.deleteUser(req.params.id);
   res.redirect("/");
 };
+
+
+exports.usersSearchGet = (req, res) => {
+  // console.log(req.query["searchEmail"])
+  let user = usersStorage.searchUser(req.query["searchUserEmail"])
+  console.log("userssearchget", user)
+  res.render("searchUser", {
+    user: user
+  })
+}

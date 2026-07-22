@@ -25,6 +25,18 @@ class UsersStorage {
   deleteUser(id) {
     delete this.storage[id];
   }
+
+  searchUser(searchEmail){
+    console.log("Search email", searchEmail)
+    console.log(this.storage)
+    for( let entity in this.storage){
+      console.log(this.storage[entity]["email"])
+      if(this.storage[entity]["email"] === searchEmail){
+        return this.storage[entity]
+      }
+    }
+    return 
+  }
 }
 
 module.exports = new UsersStorage();

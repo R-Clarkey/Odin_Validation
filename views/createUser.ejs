@@ -8,22 +8,35 @@
   <h1><%= title %></h1>
   <%- include("partials/errors.ejs") %>
   <form action="/create" method="POST">
-    <label for="firstName">First Name: </label>
-    <input type="text" name="firstName" id="firstName" required>
-
-    <label for="lastName">Last Name: </label>
-    <input type="text" name="lastName" id="lastName" required>
-
-    <label for="email">Email: </label>
-    <input type="text" name="email" id="email" required>
-
-    <label for="age">Age: </label>
-    <input type="text" name="age" id="age">
-
-    <label for="lastName">Bio: </label>
-    <textarea type="text" name="bio" id="bio"></textarea>
-
+    <div>
+      <label for="firstName">First Name: </label>
+      <input type="text" name="firstName" id="firstName" required>
+    </div>
+    <div>
+      <label for="lastName">Last Name: </label>
+      <input type="text" name="lastName" id="lastName" required>
+    </div>
+    <div>
+      <label for="email">Email: </label>
+      <input type="text" name="email" id="email" required>
+    </div>
+    <div>
+      <label for="age">Age: </label>
+      <input type="text" name="age" id="age">
+    </div>
+    <div>
+      <label for="bio">Bio: </label>
+      <textarea type="text" name="bio" id="bio"></textarea>
+    </div>
     <button type="submit">Submit</button>
+  </form>
+  <h2>Search for a user's email</h2>
+  <form action="/search" method="GET">
+    <div>
+      <label for="searchUserEmail">User's Email: </label>
+      <input type="text" name="searchUserEmail" id="searchUserEmail">
+    </div>
+    <button type="submit">Search</button>
   </form>
   <a href="/">Back to home</a>
 </body>
